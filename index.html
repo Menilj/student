@@ -4,43 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CampusVault & Amos Services | Student Platform</title>
-    <meta name="description" content="Secure luggage storage, accommodation, deliveries, marketplace & student support.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1e293b">
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --surface-alt: #334155;
-            --text: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --primary: #38bdf8;
-            --accent: #0ea5e9;
-            --gold: #fbbf24;
-            --emerald: #34d399;
-            --rose: #fb7185;
-            --border: #475569;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 8px 20px -5px rgba(0, 0, 0, 0.4);
-            --radius: 14px;
-            --radius-sm: 10px;
-            --transition: 0.2s ease;
-            --font: 'Inter', system-ui, sans-serif;
-            --max-width: 1140px;
-        }
+        /* Same CSS as before */
+        :root { --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155; --text: #f1f5f9; --text-secondary: #cbd5e1; --primary: #38bdf8; --accent: #0ea5e9; --gold: #fbbf24; --emerald: #34d399; --rose: #fb7185; --border: #475569; --shadow-sm: 0 1px 2px rgba(0,0,0,0.2); --shadow: 0 4px 6px -1px rgba(0,0,0,0.3); --shadow-md: 0 8px 20px -5px rgba(0,0,0,0.4); --radius: 14px; --radius-sm: 10px; --transition: 0.2s ease; --font: 'Inter', system-ui, sans-serif; --max-width: 1140px; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body {
-            font-family: var(--font); background: var(--bg); color: var(--text);
-            line-height: 1.65; -webkit-font-smoothing: antialiased;
-            font-size: 16px; position: relative; padding-bottom: env(safe-area-inset-bottom);
-        }
+        body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; font-size: 16px; position: relative; padding-bottom: env(safe-area-inset-bottom); }
         .bg-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
         .bg-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.08; animation: float 20s infinite alternate; }
         .bg-blob:nth-child(1) { width: 500px; height: 500px; background: var(--accent); top: -10%; left: -10%; }
@@ -48,12 +20,7 @@
         .bg-blob:nth-child(3) { width: 300px; height: 300px; background: var(--gold); top: 50%; left: 50%; animation-duration: 30s; }
         @keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, -20px); } }
         .main-content { position: relative; z-index: 1; }
-        .nav {
-            position: sticky; top: 0; z-index: 1000; background: var(--surface);
-            backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
-            padding: 0 16px; height: 60px; display: flex; align-items: center;
-            transition: var(--transition); box-shadow: var(--shadow-sm);
-        }
+        .nav { position: sticky; top: 0; z-index: 1000; background: var(--surface); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 60px; display: flex; align-items: center; transition: var(--transition); box-shadow: var(--shadow-sm); }
         .nav-inner { max-width: var(--max-width); margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; }
         .nav-logo { font-weight: 800; font-size: 1.3rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
         .nav-logo i { font-size: 1.5rem; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -62,11 +29,7 @@
         .nav-links a:hover { background: var(--surface-alt); color: var(--primary); }
         .nav-cta { background: var(--primary) !important; color: #fff !important; font-weight: 600 !important; }
         .hamburger { display: none; background: none; border: none; font-size: 1.6rem; color: var(--text); cursor: pointer; }
-        @media (max-width:768px) {
-            .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--surface); flex-direction: column; padding: 80px 24px; gap: 16px; box-shadow: var(--shadow-md); transition: 0.3s; z-index: 999; }
-            .nav-links.open { right: 0; }
-            .hamburger { display: block; }
-        }
+        @media (max-width:768px) { .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--surface); flex-direction: column; padding: 80px 24px; gap: 16px; box-shadow: var(--shadow-md); transition: 0.3s; z-index: 999; } .nav-links.open { right: 0; } .hamburger { display: block; } }
         .hero { padding: 40px 16px; max-width: var(--max-width); margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
         .hero-content h1 { font-size: 2rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 12px; }
         .hero-content .subhead { font-size: 1rem; color: var(--text-secondary); margin-bottom: 20px; }
@@ -110,11 +73,8 @@
         .review-comment { color: var(--text-secondary); font-size: 0.9rem; }
         .floating-group { position: fixed; right: 16px; bottom: 16px; z-index: 1500; display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-end; }
         .whatsapp-float { width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); text-decoration: none; }
-        .ai-float { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4); }
         .scroll-top { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none; transition: 0.3s; }
         .scroll-top.visible { opacity: 1; pointer-events: auto; }
-        
-        /* Housing Styles */
         .housing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
         .housing-card { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); cursor: pointer; transition: var(--transition); }
         .housing-card:active { transform: scale(0.98); }
@@ -141,763 +101,242 @@
         .video-thumb { position: relative; background: #0a1628; border-radius: 10px; overflow: hidden; cursor: pointer; border: 2px solid var(--border); }
         .video-thumb video { width: 100%; height: 100px; object-fit: cover; }
         .play-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background: rgba(124, 58, 237, 0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
-        
-        @media (max-width: 768px) {
-            .housing-grid { grid-template-columns: 1fr; }
-            .detail-grid { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 1.6rem; }
-        }
-        
+        @media (max-width: 768px) { .housing-grid { grid-template-columns: 1fr; } .detail-grid { grid-template-columns: 1fr; } .hero-content h1 { font-size: 1.6rem; } }
         footer { background: var(--surface); color: var(--text-secondary); text-align: center; padding: 20px; font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 40px; }
         footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
     </style>
 </head>
 <body>
+    <!-- Same HTML as before -->
     <div class="bg-blobs"><div class="bg-blob"></div><div class="bg-blob"></div><div class="bg-blob"></div></div>
-
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo"><i class="fas fa-shield-halved"></i> CampusVault</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#storage">Storage</a></li>
-                <li><a href="#track">Track</a></li>
-                <li><a href="#marketplace">Marketplace</a></li>
-                <li><a href="#accommodation">Housing</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#storage" class="nav-cta">Book Now</a></li>
-            </ul>
-            <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
-        </div>
-    </nav>
-
+    <nav class="nav"><div class="nav-inner"><a href="#" class="nav-logo"><i class="fas fa-shield-halved"></i> CampusVault</a><ul class="nav-links" id="navLinks"><li><a href="#services">Services</a></li><li><a href="#storage">Storage</a></li><li><a href="#track">Track</a></li><li><a href="#marketplace">Marketplace</a></li><li><a href="#accommodation">Housing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li><li><a href="#storage" class="nav-cta">Book Now</a></li></ul><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button></div></nav>
     <div class="main-content">
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Storage, Housing & <span class="gradient-text">Deliveries</span></h1>
-                <p class="subhead">Secure luggage storage, accommodation assistance, fast deliveries, and a student marketplace – all in one place.</p>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-                    <a href="#storage" class="btn btn-primary">📦 Book Storage</a>
-                    <a href="#accommodation" class="btn btn-accent">🏠 Housing</a>
-                    <button class="btn btn-outline" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})">🛒 Marketplace</button>
-                    <button class="btn btn-gold" onclick="openModal('deliveryModal')">🚚 Delivery</button>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="services">
-            <h2 class="section-title">All‑In‑One <span class="gradient-text">Student Platform</span></h2>
-            <p class="section-subtitle">Storage, housing, marketplace, deliveries and student support – one platform.</p>
-            <div class="services-grid">
-                <div class="service-card" onclick="document.getElementById('storage').scrollIntoView({behavior:'smooth'})">
-                    <div class="service-icon" style="background:#eff6ff;color:#2563eb;"><i class="fas fa-warehouse"></i></div>
-                    <h3>📦 Luggage Storage</h3><p>Book securely, get a tracking ID instantly.</p>
-                    <button class="btn btn-primary">Book Now</button>
-                </div>
-                <div class="service-card" onclick="document.getElementById('accommodation').scrollIntoView({behavior:'smooth'})">
-                    <div class="service-icon" style="background:#ecfdf5;color:#10b981;"><i class="fas fa-house-chimney"></i></div>
-                    <h3>🏠 House Hunting</h3><p>Browse verified listings from our partners.</p>
-                    <button class="btn btn-accent">Find a House</button>
-                </div>
-                <div class="service-card" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})">
-                    <div class="service-icon" style="background:#fffbeb;color:#f59e0b;"><i class="fas fa-store-alt"></i></div>
-                    <h3>🛒 Buy & Sell</h3><p>Phones, laptops, furniture & more.</p>
-                    <button class="btn btn-outline">Browse Items</button>
-                </div>
-                <div class="service-card" onclick="openModal('deliveryModal')">
-                    <div class="service-icon" style="background:#fff1f2;color:#f43f5e;"><i class="fas fa-motorcycle"></i></div>
-                    <h3>🚚 Delivery & Errands</h3><p>Food, parcels, shopping requests.</p>
-                    <button class="btn btn-accent">Request Delivery</button>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="storage">
-            <h2 class="section-title">📦 <span class="gradient-text">Book Storage</span></h2>
-            <p class="section-subtitle">Fill in the details, choose delivery method, get your IDs instantly.</p>
-            <div class="booking-card">
-                <form id="storageBookingForm" onsubmit="handleStorageBooking(event)">
-                    <div class="form-grid">
-                        <input type="text" id="custName" placeholder="Full Name *" required>
-                        <input type="tel" id="custPhone" placeholder="Phone Number *" required>
-                        <input type="email" id="custEmail" placeholder="Email (optional)">
-                        <div>
-                            <label style="display:block; margin-bottom:4px; font-size:0.9rem;">Start Date *</label>
-                            <input type="date" id="checkInDate" required>
-                        </div>
-                        <div>
-                            <label style="display:block; margin-bottom:4px; font-size:0.9rem;">Collection Date *</label>
-                            <input type="date" id="collectDate" required disabled>
-                        </div>
-                        <div>
-                            <label style="display:block; margin-bottom:4px; font-size:0.9rem;">No. of Items *</label>
-                            <input type="number" id="itemCount" min="1" required>
-                        </div>
-                        <div>
-                            <label style="display:block; margin-bottom:4px; font-size:0.9rem;">Category *</label>
-                            <select id="itemCategory" required>
-                                <option value="">-- Select --</option>
-                                <option>Luggage/Bags</option><option>Boxes</option><option>Electronics</option>
-                                <option>Bedding</option><option>Furniture</option><option>Kitchen Items</option>
-                                <option>Books</option><option>Other</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div style="margin-top:16px;">
-                        <label style="font-weight:600; display:block; margin-bottom:8px;">🚚 Delivery Method *</label>
-                        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                            <label class="radio-card"><input type="radio" name="deliveryMethod" value="self" onchange="toggleSchedule()"> I'll bring them</label>
-                            <label class="radio-card"><input type="radio" name="deliveryMethod" value="pickup" onchange="toggleSchedule()"> Request pickup</label>
-                        </div>
-                    </div>
-                    <div id="scheduleField" style="display:none; margin-top:16px; background:var(--surface-alt); border-radius:var(--radius-sm); padding:16px;">
-                        <label style="font-weight:600; display:block; margin-bottom:8px;">Preferred Date & Time *</label>
-                        <input type="datetime-local" id="scheduledDateTime">
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px; padding:14px; justify-content:center;">
-                        <span id="bookingBtnText">Confirm Booking</span>
-                        <span id="bookingSpinner" class="loading-spinner" style="display:none;"></span>
-                    </button>
-                </form>
-                <div id="bookingConfirmation" style="display:none; margin-top:16px; padding:16px; background:rgba(16,185,129,0.1); border-radius:var(--radius-sm); border:2px solid #10b981;">
-                    <h4 style="color:#065f46;">✅ Booking Confirmed!</h4>
-                    <p><strong>Booking ID:</strong> <span id="displayBookingId"></span></p>
-                    <p><strong>Tracking ID:</strong> <span id="displayTrackingId"></span></p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="track">
-            <h2 class="section-title">🔍 Track <span class="gradient-text">Your Items</span></h2>
-            <p class="section-subtitle">Enter Booking ID, Tracking ID, or your phone number.</p>
-            <div style="display:flex; gap:8px; max-width:500px; margin:0 auto;">
-                <input type="text" id="trackingInput" placeholder="Booking ID / Tracking ID / Phone" style="flex:1; padding:12px 16px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
-                <button class="btn btn-primary" onclick="trackItem()">Track</button>
-            </div>
-            <div id="trackingResult" style="display:none; margin-top:16px; max-width:500px; margin-left:auto; margin-right:auto; background:var(--surface); border-radius:var(--radius); padding:16px;"></div>
-        </section>
-
-        <section class="section" id="marketplace">
-            <h2 class="section-title">🛍️ Student <span class="gradient-text">Marketplace</span></h2>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:20px;">
-                <button class="btn btn-outline btn-sm" onclick="filterProducts('all')">All</button>
-                <button class="btn btn-outline btn-sm" onclick="filterProducts('Phones')">📱</button>
-                <button class="btn btn-outline btn-sm" onclick="filterProducts('Laptops')">💻</button>
-                <button class="btn btn-outline btn-sm" onclick="filterProducts('Furniture')">🪑</button>
-                <button class="btn btn-outline btn-sm" onclick="filterProducts('Electronics')">🔌</button>
-            </div>
-            <div class="services-grid" id="marketplaceGrid"></div>
-            <div style="text-align:center; margin-top:20px;">
-                <button class="btn btn-gold" onclick="openModal('sellModal')">💰 Sell Your Item</button>
-            </div>
-        </section>
-
-        <section class="section" id="accommodation">
-            <h2 class="section-title">🏡 <span class="gradient-text">House Hunting</span></h2>
-            <p class="section-subtitle">Browse available listings from verified landlords.</p>
-            
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; justify-content:center;">
-                <select id="housingFilterType" onchange="renderHousing()" style="padding:10px 14px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
-                    <option value="all">All Types</option>
-                    <option value="apartment">Apartment</option>
-                    <option value="house">House</option>
-                    <option value="studio">Studio</option>
-                    <option value="shared">Shared Room</option>
-                    <option value="dormitory">Dormitory</option>
-                </select>
-                <select id="housingSortBy" onchange="renderHousing()" style="padding:10px 14px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
-                    <option value="newest">Newest</option>
-                    <option value="price_low">Price: Low-High</option>
-                    <option value="price_high">Price: High-Low</option>
-                </select>
-                <input type="text" id="housingSearch" placeholder="🔍 Search..." oninput="renderHousing()" style="padding:10px 14px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text); min-width:200px;">
-            </div>
-            
-            <div class="housing-grid" id="housingGrid">
-                <div style="text-align:center; padding:40px; color:var(--text-secondary); grid-column:1/-1;">
-                    <i class="fas fa-spinner fa-spin" style="font-size:2rem; margin-bottom:12px; display:block;"></i>
-                    Loading listings...
-                </div>
-            </div>
-            
-            <div style="text-align:center; margin-top:24px;">
-                <button class="btn btn-accent" onclick="openModal('houseRequestModal')">
-                    <i class="fas fa-clipboard-list"></i> Submit Housing Request
-                </button>
-            </div>
-        </section>
-
-        <section class="section" id="reviews">
-            <h2 class="section-title">⭐ <span class="gradient-text">Reviews</span></h2>
-            <div class="reviews-container" id="reviewsList"></div>
-        </section>
-
-        <section class="section" id="contact">
-            <h2 class="section-title">📞 Contact <span class="gradient-text">Amos</span></h2>
-            <div style="max-width:500px; margin:0 auto;">
-                <div style="background:linear-gradient(135deg, var(--primary), #0f2b45); border-radius:var(--radius); padding:24px; margin-bottom:16px;">
-                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;"><i class="fas fa-phone-alt" style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;"></i><span>0116375166</span></div>
-                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;"><i class="fab fa-whatsapp" style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;"></i><span>WhatsApp: 0116375166</span></div>
-                    <div style="display:flex; align-items:center; gap:12px;"><i class="fas fa-map-marker-alt" style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;"></i><span>Kenyatta University area</span></div>
-                </div>
-                <form onsubmit="handleContact(event)" style="background:var(--surface); border-radius:var(--radius); padding:24px; border:1px solid var(--border);">
-                    <div style="margin-bottom:12px;"><input type="text" id="contactName" placeholder="Your Name *" required style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);color:var(--text);"></div>
-                    <div style="margin-bottom:12px;"><input type="tel" id="contactPhone" placeholder="Phone *" required style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);color:var(--text);"></div>
-                    <div style="margin-bottom:12px;"><textarea id="contactMessage" placeholder="Message *" required style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);color:var(--text);min-height:100px;"></textarea></div>
-                    <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
-                </form>
-            </div>
-        </section>
+        <section class="hero"><div class="hero-content"><h1>Storage, Housing & <span class="gradient-text">Deliveries</span></h1><p class="subhead">Secure luggage storage, accommodation assistance, fast deliveries, and a student marketplace – all in one place.</p><div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;"><a href="#storage" class="btn btn-primary">📦 Book Storage</a><a href="#accommodation" class="btn btn-accent">🏠 Housing</a><button class="btn btn-outline" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})">🛒 Marketplace</button><button class="btn btn-gold" onclick="openModal('deliveryModal')">🚚 Delivery</button></div></div></section>
+        <section class="section" id="services"><h2 class="section-title">All‑In‑One <span class="gradient-text">Student Platform</span></h2><p class="section-subtitle">Storage, housing, marketplace, deliveries and student support – one platform.</p><div class="services-grid"><div class="service-card" onclick="document.getElementById('storage').scrollIntoView({behavior:'smooth'})"><div class="service-icon" style="background:#eff6ff;color:#2563eb;"><i class="fas fa-warehouse"></i></div><h3>📦 Luggage Storage</h3><p>Book securely, get a tracking ID instantly.</p><button class="btn btn-primary">Book Now</button></div><div class="service-card" onclick="document.getElementById('accommodation').scrollIntoView({behavior:'smooth'})"><div class="service-icon" style="background:#ecfdf5;color:#10b981;"><i class="fas fa-house-chimney"></i></div><h3>🏠 House Hunting</h3><p>Browse verified listings from our partners.</p><button class="btn btn-accent">Find a House</button></div><div class="service-card" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})"><div class="service-icon" style="background:#fffbeb;color:#f59e0b;"><i class="fas fa-store-alt"></i></div><h3>🛒 Buy & Sell</h3><p>Phones, laptops, furniture & more.</p><button class="btn btn-outline">Browse Items</button></div><div class="service-card" onclick="openModal('deliveryModal')"><div class="service-icon" style="background:#fff1f2;color:#f43f5e;"><i class="fas fa-motorcycle"></i></div><h3>🚚 Delivery & Errands</h3><p>Food, parcels, shopping requests.</p><button class="btn btn-accent">Request Delivery</button></div></div></section>
+        <section class="section" id="storage"><h2 class="section-title">📦 <span class="gradient-text">Book Storage</span></h2><p class="section-subtitle">Fill in the details, choose delivery method, get your IDs instantly.</p><div class="booking-card"><form id="storageBookingForm" onsubmit="handleStorageBooking(event)"><div class="form-grid"><input type="text" id="custName" placeholder="Full Name *" required><input type="tel" id="custPhone" placeholder="Phone Number *" required><input type="email" id="custEmail" placeholder="Email (optional)"><div><label style="display:block; margin-bottom:4px; font-size:0.9rem;">Start Date *</label><input type="date" id="checkInDate" required></div><div><label style="display:block; margin-bottom:4px; font-size:0.9rem;">Collection Date *</label><input type="date" id="collectDate" required disabled></div><div><label style="display:block; margin-bottom:4px; font-size:0.9rem;">No. of Items *</label><input type="number" id="itemCount" min="1" required></div><div><label style="display:block; margin-bottom:4px; font-size:0.9rem;">Category *</label><select id="itemCategory" required><option value="">-- Select --</option><option>Luggage/Bags</option><option>Boxes</option><option>Electronics</option><option>Bedding</option><option>Furniture</option><option>Kitchen Items</option><option>Books</option><option>Other</option></select></div></div><div style="margin-top:16px;"><label style="font-weight:600; display:block; margin-bottom:8px;">🚚 Delivery Method *</label><div style="display:flex; gap:12px; flex-wrap:wrap;"><label class="radio-card"><input type="radio" name="deliveryMethod" value="self" onchange="toggleSchedule()"> I'll bring them</label><label class="radio-card"><input type="radio" name="deliveryMethod" value="pickup" onchange="toggleSchedule()"> Request pickup</label></div></div><div id="scheduleField" style="display:none; margin-top:16px; background:var(--surface-alt); border-radius:var(--radius-sm); padding:16px;"><label style="font-weight:600; display:block; margin-bottom:8px;">Preferred Date & Time *</label><input type="datetime-local" id="scheduledDateTime"></div><button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px; padding:14px; justify-content:center;"><span id="bookingBtnText">Confirm Booking</span><span id="bookingSpinner" class="loading-spinner" style="display:none;"></span></button></form><div id="bookingConfirmation" style="display:none; margin-top:16px; padding:16px; background:rgba(16,185,129,0.1); border-radius:var(--radius-sm); border:2px solid #10b981;"><h4 style="color:#065f46;">✅ Booking Confirmed!</h4><p><strong>Booking ID:</strong> <span id="displayBookingId"></span></p><p><strong>Tracking ID:</strong> <span id="displayTrackingId"></span></p></div></div></section>
+        <section class="section" id="track"><h2 class="section-title">🔍 Track <span class="gradient-text">Your Items</span></h2><p class="section-subtitle">Enter Booking ID, Tracking ID, or your phone number.</p><div style="display:flex; gap:8px; max-width:500px; margin:0 auto;"><input type="text" id="trackingInput" placeholder="Booking ID / Tracking ID / Phone" style="flex:1; padding:12px 16px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text);"><button class="btn btn-primary" onclick="trackItem()">Track</button></div><div id="trackingResult" style="display:none; margin-top:16px; max-width:500px; margin-left:auto; margin-right:auto; background:var(--surface); border-radius:var(--radius); padding:16px;"></div></section>
+        <section class="section" id="marketplace"><h2 class="section-title">🛍️ Student <span class="gradient-text">Marketplace</span></h2><div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:20px;"><button class="btn btn-outline btn-sm" onclick="filterProducts('all')">All</button><button class="btn btn-outline btn-sm" onclick="filterProducts('Phones')">📱</button><button class="btn btn-outline btn-sm" onclick="filterProducts('Laptops')">💻</button><button class="btn btn-outline btn-sm" onclick="filterProducts('Furniture')">🪑</button><button class="btn btn-outline btn-sm" onclick="filterProducts('Electronics')">🔌</button></div><div class="services-grid" id="marketplaceGrid"></div><div style="text-align:center; margin-top:20px;"><button class="btn btn-gold" onclick="openModal('sellModal')">💰 Sell Your Item</button></div></section>
+        <section class="section" id="accommodation"><h2 class="section-title">🏡 <span class="gradient-text">House Hunting</span></h2><p class="section-subtitle">Browse available listings from verified landlords.</p><div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; justify-content:center;"><select id="housingFilterType" onchange="renderHousing()" style="padding:10px 14px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text);"><option value="all">All Types</option><option value="apartment">Apartment</option><option value="house">House</option><option value="studio">Studio</option><option value="shared">Shared Room</option><option value="dormitory">Dormitory</option></select><select id="housingSortBy" onchange="renderHousing()" style="padding:10px 14px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text);"><option value="newest">Newest</option><option value="price_low">Price: Low-High</option><option value="price_high">Price: High-Low</option></select><input type="text" id="housingSearch" placeholder="🔍 Search..." oninput="renderHousing()" style="padding:10px 14px; border-radius:30px; border:1px solid var(--border); background:var(--surface); color:var(--text); min-width:200px;"></div><div class="housing-grid" id="housingGrid"><div style="text-align:center; padding:40px; color:var(--text-secondary); grid-column:1/-1;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; margin-bottom:12px; display:block;"></i>Loading listings...</div></div><div style="text-align:center; margin-top:24px;"><button class="btn btn-accent" onclick="openModal('houseRequestModal')"><i class="fas fa-clipboard-list"></i> Submit Housing Request</button></div></section>
+        <section class="section" id="reviews"><h2 class="section-title">⭐ <span class="gradient-text">Reviews</span></h2><div class="reviews-container" id="reviewsList"></div></section>
+        <section class="section" id="contact"><h2 class="section-title">📞 Contact <span class="gradient-text">Amos</span></h2><div style="max-width:500px; margin:0 auto;"><div style="background:linear-gradient(135deg, var(--primary), #0f2b45); border-radius:var(--radius); padding:24px; margin-bottom:16px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;"><i class="fas fa-phone-alt" style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;"></i><span>0116375166</span></div><div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;"><i class="fab fa-whatsapp" style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;"></i><span>WhatsApp: 0116375166</span></div><div style="display:flex; align-items:center; gap:12px;"><i class="fas fa-map-marker-alt" style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;"></i><span>Kenyatta University area</span></div></div><form onsubmit="handleContact(event)" style="background:var(--surface); border-radius:var(--radius); padding:24px; border:1px solid var(--border);"><div style="margin-bottom:12px;"><input type="text" id="contactName" placeholder="Your Name *" required style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);color:var(--text);"></div><div style="margin-bottom:12px;"><input type="tel" id="contactPhone" placeholder="Phone *" required style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);color:var(--text);"></div><div style="margin-bottom:12px;"><textarea id="contactMessage" placeholder="Message *" required style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-alt);color:var(--text);min-height:100px;"></textarea></div><button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button></form></div></section>
     </div>
-
-    <footer>
-        © 2026 CampusVault & Amos Services | <a href="https://menilj.github.io/E-web/">Powered by Zafyier</a>
-    </footer>
-
-    <div class="floating-group">
-        <a href="https://wa.me/254116375166" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
-        <div class="ai-float" onclick="openModal('aiChatModal')"><i class="fas fa-robot"></i></div>
-        <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
-    </div>
-
+    <footer>© 2026 CampusVault & Amos Services | <a href="https://menilj.github.io/E-web/">Powered by Zafyier</a></footer>
+    <div class="floating-group"><a href="https://wa.me/254116375166" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a><button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button></div>
     <!-- Modals -->
-    <div class="modal-overlay" id="deliveryModal" style="display:none;" onclick="if(event.target===this)closeModal('deliveryModal')">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal('deliveryModal')">&times;</button>
-            <h3>🚚 Request Delivery</h3>
-            <form onsubmit="handleDelivery(event)" style="margin-top:16px;">
-                <div class="form-grid">
-                    <input type="text" id="delName" placeholder="Your Name *" required>
-                    <input type="tel" id="delPhone" placeholder="Phone *" required>
-                    <select id="delService" required><option value="">Service</option><option>Food Delivery</option><option>Parcel</option><option>Pickup</option><option>Shopping</option></select>
-                    <textarea id="delDetails" placeholder="Details" required></textarea>
-                </div>
-                <button class="btn btn-accent" style="width:100%; margin-top:12px;">Submit</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="sellModal" style="display:none;" onclick="if(event.target===this)closeModal('sellModal')">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal('sellModal')">&times;</button>
-            <h3>💰 Sell Your Item</h3>
-            <form onsubmit="handleSell(event)" style="margin-top:16px;">
-                <div class="form-grid">
-                    <input type="text" id="sellName" placeholder="Item Name *" required>
-                    <input type="text" id="sellCond" placeholder="Condition (New/Used)" required>
-                    <input type="text" id="sellLoc" placeholder="Location" required>
-                    <input type="number" id="sellPrice" placeholder="Price (KES)" required>
-                    <textarea id="sellDesc" placeholder="Description" required></textarea>
-                </div>
-                <button class="btn btn-gold" style="width:100%; margin-top:12px;">Submit Item</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="houseRequestModal" style="display:none;" onclick="if(event.target===this)closeModal('houseRequestModal')">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal('houseRequestModal')">&times;</button>
-            <h3>🏡 Housing Request</h3>
-            <form onsubmit="handleHouseRequest(event)" style="margin-top:16px;">
-                <div class="form-grid">
-                    <input type="text" id="houseReqName" placeholder="Your Name *" required>
-                    <input type="tel" id="houseReqPhone" placeholder="Phone *" required>
-                    <select id="houseReqType" required><option value="">Housing Type</option><option>Single Room</option><option>Bedsitter</option><option>One-Bedroom</option><option>Hostel</option></select>
-                    <input type="text" id="houseReqLocation" placeholder="Preferred Location">
-                    <input type="number" id="houseReqBudget" placeholder="Budget (KES)">
-                    <textarea id="houseReqPrefs" placeholder="Preferences"></textarea>
-                </div>
-                <button class="btn btn-accent" style="width:100%; margin-top:12px;">Submit Request</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="aiChatModal" style="display:none;" onclick="if(event.target===this)closeModal('aiChatModal')">
-        <div class="modal" style="max-width:400px; height:500px; display:flex; flex-direction:column;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3>🤖 CampusVault AI</h3>
-                <button class="modal-close" onclick="closeModal('aiChatModal')" style="position:static;">&times;</button>
-            </div>
-            <div id="aiChatMessages" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
-            <div style="display:flex; gap:8px;">
-                <input type="text" id="aiInput" placeholder="Ask me anything..." style="flex:1; padding:10px; border-radius:20px; border:1px solid var(--border); background:var(--surface-alt); color:var(--text);" onkeypress="if(event.key==='Enter')sendAi()">
-                <button onclick="sendAi()" style="width:40px; height:40px; border-radius:50%; background:var(--primary); color:#fff; border:none; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="houseDetailModal" style="display:none;" onclick="if(event.target===this)closeModal('houseDetailModal')">
-        <div class="modal" style="max-width:600px; max-height:85vh;">
-            <button class="modal-close" onclick="closeModal('houseDetailModal')">&times;</button>
-            <div id="houseDetailContent"></div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="videoModal" style="display:none;" onclick="closeVideoModal()">
-        <div style="position:relative; width:90%; max-width:800px;" onclick="event.stopPropagation()">
-            <button style="position:absolute; top:-40px; right:0; background:rgba(255,255,255,0.2); border:none; color:#fff; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem;" onclick="closeVideoModal()">&times;</button>
-            <video id="videoPlayer" controls autoplay style="width:100%; max-height:80vh; border-radius:12px;"></video>
-        </div>
-    </div>
-
+    <div class="modal-overlay" id="deliveryModal" style="display:none;" onclick="if(event.target===this)closeModal('deliveryModal')"><div class="modal"><button class="modal-close" onclick="closeModal('deliveryModal')">&times;</button><h3>🚚 Request Delivery</h3><form onsubmit="handleDelivery(event)" style="margin-top:16px;"><div class="form-grid"><input type="text" id="delName" placeholder="Your Name *" required><input type="tel" id="delPhone" placeholder="Phone *" required><select id="delService" required><option value="">Service</option><option>Food Delivery</option><option>Parcel</option><option>Pickup</option><option>Shopping</option></select><textarea id="delDetails" placeholder="Details" required></textarea></div><button class="btn btn-accent" style="width:100%; margin-top:12px;">Submit</button></form></div></div>
+    <div class="modal-overlay" id="sellModal" style="display:none;" onclick="if(event.target===this)closeModal('sellModal')"><div class="modal"><button class="modal-close" onclick="closeModal('sellModal')">&times;</button><h3>💰 Sell Your Item</h3><form onsubmit="handleSell(event)" style="margin-top:16px;"><div class="form-grid"><input type="text" id="sellName" placeholder="Item Name *" required><input type="text" id="sellCond" placeholder="Condition (New/Used)" required><input type="text" id="sellLoc" placeholder="Location" required><input type="number" id="sellPrice" placeholder="Price (KES)" required><textarea id="sellDesc" placeholder="Description" required></textarea></div><button class="btn btn-gold" style="width:100%; margin-top:12px;">Submit Item</button></form></div></div>
+    <div class="modal-overlay" id="houseRequestModal" style="display:none;" onclick="if(event.target===this)closeModal('houseRequestModal')"><div class="modal"><button class="modal-close" onclick="closeModal('houseRequestModal')">&times;</button><h3>🏡 Housing Request</h3><form onsubmit="handleHouseRequest(event)" style="margin-top:16px;"><div class="form-grid"><input type="text" id="houseReqName" placeholder="Your Name *" required><input type="tel" id="houseReqPhone" placeholder="Phone *" required><select id="houseReqType" required><option value="">Housing Type</option><option>Single Room</option><option>Bedsitter</option><option>One-Bedroom</option><option>Hostel</option></select><input type="text" id="houseReqLocation" placeholder="Preferred Location"><input type="number" id="houseReqBudget" placeholder="Budget (KES)"><textarea id="houseReqPrefs" placeholder="Preferences"></textarea></div><button class="btn btn-accent" style="width:100%; margin-top:12px;">Submit Request</button></form></div></div>
+    <div class="modal-overlay" id="houseDetailModal" style="display:none;" onclick="if(event.target===this)closeModal('houseDetailModal')"><div class="modal" style="max-width:600px; max-height:85vh;"><button class="modal-close" onclick="closeModal('houseDetailModal')">&times;</button><div id="houseDetailContent"></div></div></div>
+    <div class="modal-overlay" id="videoModal" style="display:none;" onclick="closeVideoModal()"><div style="position:relative; width:90%; max-width:800px;" onclick="event.stopPropagation()"><button style="position:absolute; top:-40px; right:0; background:rgba(255,255,255,0.2); border:none; color:#fff; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem;" onclick="closeVideoModal()">&times;</button><video id="videoPlayer" controls autoplay style="width:100%; max-height:80vh; border-radius:12px;"></video></div></div>
     <div id="toastContainer"></div>
 
     <script>
-        // Firebase Init
-        firebase.initializeApp({
-            apiKey: "AIzaSyCuCd89dawEHOGrKmcCimw3pBErKYJU_VI",
-            authDomain: "campusvault-connect.firebaseapp.com",
-            databaseURL: "https://campusvault-connect-default-rtdb.firebaseio.com",
-            projectId: "campusvault-connect",
-            storageBucket: "campusvault-connect.firebasestorage.app",
-            messagingSenderId: "185904648786",
-            appId: "1:185904648786:web:390764d552d388b6e2058b"
-        });
+        const SUPABASE_URL = "https://yknooyoqewvkqdfovzpd.supabase.co"; 
+        const SUPABASE_ANON_KEY = "sb_publishable_TZ2dLS7hyibzwX7LyevSaA_azcc8jgH"; 
+        const { createClient } = supabase;
+        const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         
-        const db = firebase.database();
-        const storage = firebase.storage();
-        
-        // Data
         let housingListings = [];
-        let housingListener = null;
+        let housingChannel = null;
 
-        // Helpers
-        function toast(msg, icon='✅') {
-            const t = document.createElement('div'); t.className='toast'; t.textContent=icon+' '+msg;
-            document.getElementById('toastContainer').appendChild(t);
-            setTimeout(()=>t.remove(), 3000);
-        }
+        function toast(msg, icon='✅') { const t = document.createElement('div'); t.className='toast'; t.textContent=icon+' '+msg; document.getElementById('toastContainer').appendChild(t); setTimeout(()=>t.remove(), 3000); }
         function openModal(id) { document.getElementById(id).style.display='flex'; document.body.style.overflow='hidden'; }
         function closeModal(id) { document.getElementById(id).style.display='none'; document.body.style.overflow=''; }
         function escapeHtml(s) { return s?s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]):''; }
         function generateId(p) { return p+'-'+Math.random().toString(36).substring(2,10).toUpperCase(); }
         function formatDate(d) { return d?new Date(d).toLocaleDateString('en-KE',{year:'numeric',month:'short',day:'numeric'}):''; }
-        function formatDateTime(d) { return d?new Date(d).toLocaleDateString('en-KE',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):''; }
 
-        // Navigation
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        hamburger.onclick = ()=>{
-            navLinks.classList.toggle('open');
-            hamburger.innerHTML = navLinks.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-        };
+        const hamburger = document.getElementById('hamburger'), navLinks = document.getElementById('navLinks');
+        hamburger.onclick = ()=>{ navLinks.classList.toggle('open'); hamburger.innerHTML = navLinks.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; };
         document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>{navLinks.classList.remove('open');hamburger.innerHTML='<i class="fas fa-bars"></i>';});
-
         const scrollTopBtn = document.getElementById('scrollTopBtn');
         window.onscroll = ()=> scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
 
-        // Storage Booking
         document.addEventListener('DOMContentLoaded', ()=>{
             const today = new Date().toISOString().split('T')[0];
-            const checkIn = document.getElementById('checkInDate');
-            const collect = document.getElementById('collectDate');
+            const checkIn = document.getElementById('checkInDate'), collect = document.getElementById('collectDate');
             checkIn.setAttribute('min', today);
-            checkIn.onchange = ()=>{
-                if(checkIn.value){ collect.disabled=false; collect.setAttribute('min',checkIn.value); }
-                else { collect.disabled=true; collect.value=''; }
-            };
+            checkIn.onchange = ()=>{ if(checkIn.value){ collect.disabled=false; collect.setAttribute('min',checkIn.value); } else { collect.disabled=true; collect.value=''; } };
         });
 
-        function toggleSchedule() {
-            const method = document.querySelector('input[name="deliveryMethod"]:checked')?.value;
-            const div = document.getElementById('scheduleField');
-            div.style.display = method ? 'block' : 'none';
-        }
+        function toggleSchedule() { const method = document.querySelector('input[name="deliveryMethod"]:checked')?.value; document.getElementById('scheduleField').style.display = method ? 'block' : 'none'; }
+        window.toggleSchedule = toggleSchedule;
 
         async function handleStorageBooking(e) {
             e.preventDefault();
-            const btn = document.getElementById('bookingBtnText');
-            const spinner = document.getElementById('bookingSpinner');
+            const btn = document.getElementById('bookingBtnText'), spinner = document.getElementById('bookingSpinner');
             btn.style.display='none'; spinner.style.display='inline-block';
             
-            const name = document.getElementById('custName').value.trim();
-            const phone = document.getElementById('custPhone').value.trim();
-            const email = document.getElementById('custEmail').value.trim();
-            const checkIn = document.getElementById('checkInDate').value;
-            const collect = document.getElementById('collectDate').value;
-            const count = document.getElementById('itemCount').value;
-            const cat = document.getElementById('itemCategory').value;
-            const method = document.querySelector('input[name="deliveryMethod"]:checked')?.value;
-            const schedule = document.getElementById('scheduledDateTime').value;
+            const name = document.getElementById('custName').value.trim(), phone = document.getElementById('custPhone').value.trim(), email = document.getElementById('custEmail').value.trim();
+            const checkIn = document.getElementById('checkInDate').value, collect = document.getElementById('collectDate').value, count = document.getElementById('itemCount').value;
+            const cat = document.getElementById('itemCategory').value, method = document.querySelector('input[name="deliveryMethod"]:checked')?.value, schedule = document.getElementById('scheduledDateTime').value;
             
-            if(!name||!phone||!checkIn||!collect||!count||!cat||!method||!schedule) {
-                toast('Fill all fields','⚠️'); btn.style.display=''; spinner.style.display='none'; return;
-            }
+            if(!name||!phone||!checkIn||!collect||!count||!cat||!method||!schedule) { toast('Fill all fields','⚠️'); btn.style.display=''; spinner.style.display='none'; return; }
             
-            const bookingId = generateId('CV');
-            const trackingId = generateId('TRK');
+            const bookingId = generateId('CV'), trackingId = generateId('TRK');
+            const packedData = `TRACKING_ID: ${trackingId} | Check-in: ${checkIn} | Collect: ${collect} | Method: ${method} | Scheduled: ${schedule}`;
             
             try {
-                await db.ref('bookings').child(bookingId).set({
-                    bookingId, trackingId, name, phone, email, checkIn, collect,
-                    itemCount:parseInt(count), category:cat, deliveryMethod:method,
-                    scheduledDateTime:schedule, status:'active', timestamp:new Date().toISOString()
+                // Ensuring we send exactly what Supabase expects: booking_id, name, phone, email, item_count, category, description, status
+                const { error } = await sb.from('bookings').insert({
+                    booking_id: bookingId,
+                    name: name,
+                    phone: phone,
+                    email: email || null,
+                    item_count: parseInt(count),
+                    category: cat,
+                    description: packedData,
+                    status: 'active'
                 });
+
+                if (error) throw error;
+
                 document.getElementById('bookingConfirmation').style.display='block';
                 document.getElementById('displayBookingId').textContent=bookingId;
                 document.getElementById('displayTrackingId').textContent=trackingId;
-                e.target.reset();
-                document.getElementById('scheduleField').style.display='none';
-                document.getElementById('collectDate').disabled=true;
+                e.target.reset(); document.getElementById('scheduleField').style.display='none'; document.getElementById('collectDate').disabled=true;
                 toast('Booking confirmed!','🎉');
             } catch(err) {
-                toast('Error saving booking','❌');
+                console.error("Supabase Insert Error:", err);
+                toast('Error: ' + (err.message || 'Could not save booking'),'❌');
             }
             btn.style.display=''; spinner.style.display='none';
         }
+        window.handleStorageBooking = handleStorageBooking;
 
-        // Tracking
         async function trackItem() {
-            const input = document.getElementById('trackingInput').value.trim();
-            const result = document.getElementById('trackingResult');
+            const input = document.getElementById('trackingInput').value.trim(), result = document.getElementById('trackingResult');
             if(!input) { toast('Enter ID or phone','⚠️'); return; }
-            
             try {
-                const snap = await db.ref('bookings').once('value');
-                const bookings = [];
-                snap.forEach(c=>{const v=c.val();v._key=c.key;bookings.push(v);});
-                
-                const found = bookings.filter(b=>
-                    b.bookingId?.toUpperCase()===input.toUpperCase() ||
-                    b.trackingId?.toUpperCase()===input.toUpperCase() ||
-                    b.phone?.includes(input)
-                );
-                
-                if(found.length===0) { result.style.display='none'; toast('Not found','❌'); return; }
-                
+                const searchTerm = `%${input}%`;
+                const { data: bookings, error } = await sb.from('bookings').select('*').or(`booking_id.ilike.${searchTerm},phone.ilike.${searchTerm},description.ilike.${searchTerm}`);
+                if (error) throw error;
+                if(!bookings || bookings.length===0) { result.style.display='none'; toast('Not found','❌'); return; }
                 result.style.display='block';
-                if(found.length===1) {
-                    const b = found[0];
-                    result.innerHTML = `<h3>📋 Booking</h3>
-                        <p><strong>ID:</strong> ${b.bookingId}</p>
-                        <p><strong>Name:</strong> ${escapeHtml(b.name)}</p>
-                        <p><strong>Items:</strong> ${b.itemCount} (${b.category})</p>
-                        <p><strong>Status:</strong> <span class="badge ${b.status==='collected'?'badge-collected':'badge-active'}">${b.status}</span></p>
-                        ${b.status!=='collected'?`<button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="confirmCollection('${b._key}')">✅ I've received my items</button>`:''}`;
+                if(bookings.length===1) {
+                    const b = bookings[0], trkMatch = b.description?.match(/TRACKING_ID: (TRK-[A-Z0-9]+)/), trkId = trkMatch ? trkMatch[1] : 'N/A';
+                    result.innerHTML = `<h3>📋 Booking</h3><p><strong>ID:</strong> ${b.booking_id}</p><p><strong>Tracking:</strong> ${trkId}</p><p><strong>Name:</strong> ${escapeHtml(b.name)}</p><p><strong>Items:</strong> ${b.item_count} (${b.category})</p><p><strong>Status:</strong> <span class="badge ${b.status==='collected'?'badge-collected':'badge-active'}">${b.status}</span></p>${b.status!=='collected'?`<button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="confirmCollection('${b.id}')">✅ I've received my items</button>`:''}`;
                 } else {
-                    result.innerHTML = `<h3>📞 ${found.length} bookings found</h3>
-                        ${found.map(b=>`<div style="background:var(--surface-alt);padding:12px;border-radius:8px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
-                            <div><strong>${b.bookingId}</strong> - ${b.name}<br><small>${b.status}</small></div>
-                            <button class="btn btn-primary btn-sm" onclick="viewBooking('${b._key}')">View</button>
-                        </div>`).join('')}`;
+                    result.innerHTML = `<h3>📞 ${bookings.length} bookings found</h3>${bookings.map(b=>`<div style="background:var(--surface-alt);padding:12px;border-radius:8px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;"><div><strong>${b.booking_id}</strong> - ${b.name}<br><small>${b.status}</small></div><button class="btn btn-primary btn-sm" onclick="viewBooking('${b.id}')">View</button></div>`).join('')}`;
                 }
-            } catch(err) { toast('Error','❌'); }
+            } catch(err) { console.error(err); toast('Error tracking','❌'); }
         }
+        window.trackItem = trackItem;
 
         window.viewBooking = async (key)=>{
-            const snap = await db.ref('bookings').child(key).once('value');
-            if(snap.exists()) {
-                const b = snap.val(); b._key=key;
-                const result = document.getElementById('trackingResult');
-                result.innerHTML = `<h3>📋 Booking</h3>
-                    <p><strong>ID:</strong> ${b.bookingId}</p>
-                    <p><strong>Name:</strong> ${escapeHtml(b.name)}</p>
-                    <p><strong>Items:</strong> ${b.itemCount} (${b.category})</p>
-                    <p><strong>Status:</strong> <span class="badge ${b.status==='collected'?'badge-collected':'badge-active'}">${b.status}</span></p>
-                    ${b.status!=='collected'?`<button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="confirmCollection('${b._key}')">✅ I've received my items</button>`:''}`;
+            const { data: b, error } = await sb.from('bookings').select('*').eq('id', key).single();
+            if(!error && b) {
+                const trkMatch = b.description?.match(/TRACKING_ID: (TRK-[A-Z0-9]+)/), trkId = trkMatch ? trkMatch[1] : 'N/A';
+                document.getElementById('trackingResult').innerHTML = `<h3>📋 Booking</h3><p><strong>ID:</strong> ${b.booking_id}</p><p><strong>Tracking:</strong> ${trkId}</p><p><strong>Name:</strong> ${escapeHtml(b.name)}</p><p><strong>Items:</strong> ${b.item_count} (${b.category})</p><p><strong>Status:</strong> <span class="badge ${b.status==='collected'?'badge-collected':'badge-active'}">${b.status}</span></p>${b.status!=='collected'?`<button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="confirmCollection('${b.id}')">✅ I've received my items</button>`:''}`;
             }
         };
 
         window.confirmCollection = async (key)=>{
             if(!confirm('Confirm you received all items?')) return;
-            await db.ref('bookings').child(key).update({status:'collected',collectedAt:new Date().toISOString()});
+            const { error } = await sb.from('bookings').update({status:'collected', collected_at:new Date().toISOString()}).eq('id', key);
+            if(error) { toast('Error confirming', '❌'); return; }
             toast('Confirmed!','✅');
             trackItem();
         };
 
-        // Marketplace
-        function filterProducts(cat) {
-            db.ref('products').once('value').then(snap=>{
-                const products = snap.val() ? Object.values(snap.val()) : [];
-                const filtered = cat==='all' ? products : products.filter(p=>p.category===cat);
-                const grid = document.getElementById('marketplaceGrid');
-                grid.innerHTML = filtered.length ? filtered.map(p=>`
-                    <div class="service-card">
-                        <h4>${escapeHtml(p.itemName||p.name)}</h4>
-                        <span class="badge ${p.condition==='New'?'badge-active':'badge-collected'}">${p.condition||'Used'}</span>
-                        <p style="font-weight:700;margin:8px 0;">KES ${parseInt(p.price).toLocaleString()}</p>
-                        <p style="font-size:0.85rem;color:var(--text-secondary);">${escapeHtml(p.location||'')}</p>
-                        <button class="btn btn-primary" style="width:100%;" onclick="window.open('https://wa.me/254116375166?text=${encodeURIComponent('Hi, interested in '+p.itemName||p.name)}','_blank')">Inquire</button>
-                    </div>`).join('') : '<p style="text-align:center;grid-column:1/-1;">No products</p>';
-            });
+        async function filterProducts(cat) {
+            const { data: products, error } = await sb.from('products').select('*');
+            if(error) { console.error(error); return; }
+            const filtered = cat==='all' ? products : (products||[]).filter(p=>p.category===cat);
+            document.getElementById('marketplaceGrid').innerHTML = filtered.length ? filtered.map(p=>`<div class="service-card"><h4>${escapeHtml(p.item_name||p.name)}</h4><span class="badge ${p.condition==='New'?'badge-active':'badge-collected'}">${p.condition||'Used'}</span><p style="font-weight:700;margin:8px 0;">KES ${parseInt(p.price).toLocaleString()}</p><p style="font-size:0.85rem;color:var(--text-secondary);">${escapeHtml(p.location||'')}</p><button class="btn btn-primary" style="width:100%;" onclick="window.open('https://wa.me/254116375166?text=${encodeURIComponent('Hi, interested in '+(p.item_name||p.name))}','_blank')">Inquire</button></div>`).join('') : '<p style="text-align:center;grid-column:1/-1;">No products</p>';
         }
+        window.filterProducts = filterProducts;
         filterProducts('all');
 
-        // Reviews
-        db.ref('reviews').on('value', snap=>{
-            const reviews = snap.val() ? Object.values(snap.val()) : [];
-            document.getElementById('reviewsList').innerHTML = reviews.length ? reviews.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(r=>`
-                <div class="review-card">
-                    <div class="review-header">
-                        <strong>${escapeHtml(r.customerName)}</strong>
-                        <span class="review-stars">${'⭐'.repeat(r.rating||0)}</span>
-                    </div>
-                    <div class="review-comment">${escapeHtml(r.comment)}</div>
-                    <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">${formatDate(r.createdAt)}</div>
-                </div>`).join('') : '<p style="text-align:center;">No reviews yet</p>';
-        });
-
-        // Forms
-        function handleContact(e) {
-            e.preventDefault();
-            db.ref('inquiries').push({
-                name:document.getElementById('contactName').value,
-                phone:document.getElementById('contactPhone').value,
-                message:document.getElementById('contactMessage').value,
-                timestamp:new Date().toISOString()
+        function loadReviews() {
+            sb.from('reviews').select('*').order('created_at', { ascending: false }).then(({data: reviews}) => {
+                document.getElementById('reviewsList').innerHTML = (reviews||[]).length ? reviews.map(r=>`<div class="review-card"><div class="review-header"><strong>${escapeHtml(r.customer_name)}</strong><span class="review-stars">${'⭐'.repeat(r.rating||0)}</span></div><div class="review-comment">${escapeHtml(r.comment)}</div><div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">${formatDate(r.created_at)}</div></div>`).join('') : '<p style="text-align:center;">No reviews yet</p>';
             });
-            toast('Message sent!','📱');
-            e.target.reset();
         }
+        loadReviews();
+        sb.channel('realtime:reviews').on('postgres_changes', { event: '*', schema: 'public', table: 'reviews' }, loadReviews).subscribe();
 
-        function handleDelivery(e) {
+        async function handleContact(e) {
             e.preventDefault();
-            db.ref('deliveryRequests').push({
-                name:document.getElementById('delName').value,
-                phone:document.getElementById('delPhone').value,
-                service:document.getElementById('delService').value,
-                details:document.getElementById('delDetails').value,
-                timestamp:new Date().toISOString()
-            });
-            toast('Request submitted!','✅');
-            closeModal('deliveryModal');
-            e.target.reset();
+            await sb.from('inquiries').insert({ name:document.getElementById('contactName').value, phone:document.getElementById('contactPhone').value, message:document.getElementById('contactMessage').value });
+            toast('Message sent!','📱'); e.target.reset();
         }
+        window.handleContact = handleContact;
 
-        function handleSell(e) {
+        async function handleDelivery(e) {
             e.preventDefault();
-            const item = {
-                itemName:document.getElementById('sellName').value,
-                condition:document.getElementById('sellCond').value,
-                location:document.getElementById('sellLoc').value,
-                price:document.getElementById('sellPrice').value,
-                description:document.getElementById('sellDesc').value,
-                available:true,
-                timestamp:new Date().toISOString()
-            };
-            db.ref('sells').push(item);
-            db.ref('products').push(item);
-            toast('Item listed!','💰');
-            closeModal('sellModal');
-            e.target.reset();
-            filterProducts('all');
+            await sb.from('delivery_requests').insert({ name:document.getElementById('delName').value, phone:document.getElementById('delPhone').value, service:document.getElementById('delService').value, details:document.getElementById('delDetails').value });
+            toast('Request submitted!','✅'); closeModal('deliveryModal'); e.target.reset();
         }
+        window.handleDelivery = handleDelivery;
 
-        function handleHouseRequest(e) {
+        async function handleSell(e) {
             e.preventDefault();
-            db.ref('accommodationRequests').push({
-                name:document.getElementById('houseReqName').value,
-                phone:document.getElementById('houseReqPhone').value,
-                type:document.getElementById('houseReqType').value,
-                location:document.getElementById('houseReqLocation').value,
-                budget:document.getElementById('houseReqBudget').value,
-                preferences:document.getElementById('houseReqPrefs').value,
-                timestamp:new Date().toISOString()
-            });
-            toast('Request submitted!','🏡');
-            closeModal('houseRequestModal');
-            e.target.reset();
+            const item = { item_name:document.getElementById('sellName').value, condition:document.getElementById('sellCond').value, location:document.getElementById('sellLoc').value, price:document.getElementById('sellPrice').value, description:document.getElementById('sellDesc').value, available:true, category: 'Other' };
+            await sb.from('products').insert(item); await sb.from('sells').insert(item);
+            toast('Item listed!','💰'); closeModal('sellModal'); e.target.reset(); filterProducts('all');
         }
+        window.handleSell = handleSell;
 
-        // ==================== HOUSING LISTINGS (FIXED) ====================
+        async function handleHouseRequest(e) {
+            e.preventDefault();
+            await sb.from('accommodation_requests').insert({ name:document.getElementById('houseReqName').value, phone:document.getElementById('houseReqPhone').value, type:document.getElementById('houseReqType').value, location:document.getElementById('houseReqLocation').value, budget:document.getElementById('houseReqBudget').value, preferences:document.getElementById('houseReqPrefs').value });
+            toast('Request submitted!','🏡'); closeModal('houseRequestModal'); e.target.reset();
+        }
+        window.handleHouseRequest = handleHouseRequest;
+
         function loadHousingListings() {
-            if (housingListener) db.ref('housing_listings').off('value', housingListener);
-            
             const grid = document.getElementById('housingGrid');
             grid.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-secondary);grid-column:1/-1;"><i class="fas fa-spinner fa-spin" style="font-size:2rem;display:block;margin-bottom:12px;"></i>Loading listings...</div>';
-            
-            housingListener = db.ref('housing_listings').on('value', (snapshot) => {
-                housingListings = [];
-                
-                if (snapshot.exists()) {
-                    snapshot.forEach((child) => {
-                        const val = child.val();
-                        if (val && (val.status === 'available' || val.status === 'pending')) {
-                            val._key = child.key;
-                            housingListings.push(val);
-                        }
-                    });
-                    console.log('✅ Loaded', housingListings.length, 'housing listings');
-                } else {
-                    console.log('⚠️ No housing listings found');
-                }
-                
-                renderHousing();
-            }, (error) => {
-                console.error('❌ Housing load error:', error);
-                const grid = document.getElementById('housingGrid');
-                grid.innerHTML = `
-                    <div style="text-align:center;padding:40px;color:var(--rose);grid-column:1/-1;background:rgba(251,113,133,0.1);border-radius:var(--radius);">
-                        <i class="fas fa-exclamation-triangle" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
-                        <p>Error loading listings</p>
-                        <p style="font-size:0.8rem;margin-top:8px;">${error.message}</p>
-                        <button class="btn btn-accent" style="margin-top:12px;" onclick="loadHousingListings()">Retry</button>
-                    </div>`;
+            sb.from('housing_listings').select('*').in('status', ['available', 'pending']).then(({data, error}) => {
+                if (error) { grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--rose);grid-column:1/-1;"><p>Error loading listings</p></div>`; return; }
+                housingListings = data || []; renderHousing();
             });
+            if (housingChannel) sb.removeChannel(housingChannel);
+            housingChannel = sb.channel('realtime:public_housing').on('postgres_changes', { event: '*', schema: 'public', table: 'housing_listings' }, () => {
+                sb.from('housing_listings').select('*').in('status', ['available', 'pending']).then(({data}) => { housingListings = data || []; renderHousing(); });
+            }).subscribe();
         }
+        window.loadHousingListings = loadHousingListings;
 
         function renderHousing() {
-            const typeFilter = document.getElementById('housingFilterType')?.value || 'all';
-            const sortBy = document.getElementById('housingSortBy')?.value || 'newest';
-            const search = (document.getElementById('housingSearch')?.value || '').toLowerCase();
-            
+            const typeFilter = document.getElementById('housingFilterType')?.value || 'all', sortBy = document.getElementById('housingSortBy')?.value || 'newest', search = (document.getElementById('housingSearch')?.value || '').toLowerCase();
             let filtered = [...housingListings];
-            
-            if (typeFilter !== 'all') filtered = filtered.filter(h => h.propertyType === typeFilter);
-            if (search) {
-                filtered = filtered.filter(h => 
-                    (h.title||'').toLowerCase().includes(search) ||
-                    (h.location||'').toLowerCase().includes(search) ||
-                    (h.landlord||'').toLowerCase().includes(search)
-                );
-            }
-            
-            if (sortBy === 'price_low') filtered.sort((a,b) => (a.monthlyRent||0) - (b.monthlyRent||0));
-            else if (sortBy === 'price_high') filtered.sort((a,b) => (b.monthlyRent||0) - (a.monthlyRent||0));
+            if (typeFilter !== 'all') filtered = filtered.filter(h => h.property_type === typeFilter);
+            if (search) filtered = filtered.filter(h => (h.title||'').toLowerCase().includes(search) || (h.location||'').toLowerCase().includes(search) || (h.landlord||'').toLowerCase().includes(search));
+            if (sortBy === 'price_low') filtered.sort((a,b) => (a.monthly_rent||0) - (b.monthly_rent||0));
+            else if (sortBy === 'price_high') filtered.sort((a,b) => (b.monthly_rent||0) - (a.monthly_rent||0));
             else filtered.sort((a,b) => new Date(b.timestamp||0) - new Date(a.timestamp||0));
             
             const grid = document.getElementById('housingGrid');
-            
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-secondary);grid-column:1/-1;">
-                    <i class="fas fa-home" style="font-size:3rem;display:block;margin-bottom:12px;opacity:0.3;"></i>
-                    <p>No listings found</p>
-                    <button class="btn btn-accent" style="margin-top:12px;" onclick="openModal('houseRequestModal')">Submit a Request</button>
-                </div>`;
-                return;
-            }
-            
-            grid.innerHTML = filtered.map(h => {
-                const hasVideo = h.videos && h.videos.length > 0;
-                const thumb = hasVideo ? h.videos[0].url : null;
-                const amenities = (h.amenities||[]).slice(0,3);
-                
-                return `
-                    <div class="housing-card" onclick="viewHouseDetail('${h._key}')">
-                        <div class="housing-card-image">
-                            ${thumb ? `<video src="${thumb}" muted preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>` : '<div class="no-image">🏠</div>'}
-                            ${hasVideo && h.videos.length > 1 ? `<div class="video-badge">📹 ${h.videos.length}</div>` : ''}
-                        </div>
-                        <div class="housing-card-info">
-                            <h3>${escapeHtml(h.title||'Untitled')}</h3>
-                            <div class="housing-price">KSh ${(h.monthlyRent||0).toLocaleString()}<span style="font-size:0.8rem;font-weight:400;">/mo</span></div>
-                            <div class="housing-location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(h.location||'N/A')}</div>
-                            <div class="housing-meta">
-                                <span>🛏 ${h.bedrooms||0} BR</span>
-                                <span>🏢 ${h.propertyType||'N/A'}</span>
-                                <span class="status-badge status-${h.status||'pending'}">${h.status||'pending'}</span>
-                            </div>
-                            ${amenities.length ? `<div class="housing-amenities">${amenities.map(a=>`<span class="amenity-tag">${escapeHtml(a)}</span>`).join('')}</div>` : ''}
-                            <button class="btn btn-accent" style="width:100%;margin-top:8px;" onclick="event.stopPropagation();inquireHousing('${h._key}')">
-                                <i class="fab fa-whatsapp"></i> Inquire
-                            </button>
-                        </div>
-                    </div>`;
+            grid.innerHTML = filtered.length === 0 ? `<div style="text-align:center;padding:40px;color:var(--text-secondary);grid-column:1/-1;"><i class="fas fa-home" style="font-size:3rem;display:block;margin-bottom:12px;opacity:0.3;"></i><p>No listings found</p></div>` : filtered.map(h => {
+                const hasVideo = h.videos && h.videos.length > 0, thumb = hasVideo ? h.videos[0].url : null, amenities = (h.amenities||[]).slice(0,3);
+                return `<div class="housing-card" onclick="viewHouseDetail('${h.id}')"><div class="housing-card-image">${thumb ? `<video src="${thumb}" muted preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>` : '<div class="no-image">🏠</div>'}${hasVideo && h.videos.length > 1 ? `<div class="video-badge">📹 ${h.videos.length}</div>` : ''}</div><div class="housing-card-info"><h3>${escapeHtml(h.title||'Untitled')}</h3><div class="housing-price">KSh ${(h.monthly_rent||0).toLocaleString()}<span style="font-size:0.8rem;font-weight:400;">/mo</span></div><div class="housing-location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(h.location||'N/A')}</div><div class="housing-meta"><span>🛏 ${h.bedrooms||0} BR</span><span>🏢 ${h.property_type||'N/A'}</span><span class="status-badge status-${h.status||'pending'}">${h.status||'pending'}</span></div>${amenities.length ? `<div class="housing-amenities">${amenities.map(a=>`<span class="amenity-tag">${escapeHtml(a)}</span>`).join('')}</div>` : ''}<button class="btn btn-accent" style="width:100%;margin-top:8px;" onclick="event.stopPropagation();inquireHousing('${h.id}')"><i class="fab fa-whatsapp"></i> Inquire</button></div></div>`;
             }).join('');
         }
+        window.renderHousing = renderHousing;
 
         function viewHouseDetail(key) {
-            const h = housingListings.find(l => l._key === key);
+            const h = housingListings.find(l => l.id === key);
             if (!h) return;
-            
-            document.getElementById('houseDetailContent').innerHTML = `
-                <h3 style="margin-bottom:16px;">🏠 ${escapeHtml(h.title||'Property')}</h3>
-                <div class="detail-grid">
-                    <div class="detail-item"><div class="detail-label">Type</div><div class="detail-value">${h.propertyType||'N/A'}</div></div>
-                    <div class="detail-item"><div class="detail-label">Rent</div><div class="detail-value" style="color:#10b981;font-size:1.2rem;">KSh ${(h.monthlyRent||0).toLocaleString()}</div></div>
-                    <div class="detail-item"><div class="detail-label">Location</div><div class="detail-value">${escapeHtml(h.location||'—')}</div></div>
-                    <div class="detail-item"><div class="detail-label">Bedrooms</div><div class="detail-value">${h.bedrooms||0}</div></div>
-                    <div class="detail-item"><div class="detail-label">Deposit</div><div class="detail-value">KSh ${(h.deposit||0).toLocaleString()}</div></div>
-                    <div class="detail-item"><div class="detail-label">Available</div><div class="detail-value">${h.availableDate||'Contact'}</div></div>
-                    <div class="detail-item"><div class="detail-label">Lease</div><div class="detail-value">${h.leaseDuration||'Flexible'}</div></div>
-                    <div class="detail-item"><div class="detail-label">Status</div><div class="detail-value"><span class="status-badge status-${h.status}">${h.status}</span></div></div>
-                    ${h.description?`<div class="detail-item full"><div class="detail-label">Description</div><div class="detail-value">${escapeHtml(h.description)}</div></div>`:''}
-                    ${h.amenities?.length?`<div class="detail-item full"><div class="detail-label">Amenities</div><div class="detail-value" style="display:flex;flex-wrap:wrap;gap:4px;">${h.amenities.map(a=>`<span class="amenity-tag">${escapeHtml(a)}</span>`).join('')}</div></div>`:''}
-                    ${h.videos?.length?`<div class="detail-item full"><div class="detail-label">Videos (${h.videos.length})</div><div class="video-gallery">${h.videos.map(v=>`<div class="video-thumb" onclick="event.stopPropagation();playVideo('${v.url}')"><video src="${v.url}" muted preload="metadata"></video><div class="play-overlay"><i class="fas fa-play"></i></div></div>`).join('')}</div></div>`:''}
-                    <div class="detail-item"><div class="detail-label">Landlord</div><div class="detail-value">${escapeHtml(h.landlord||'N/A')}</div></div>
-                    <div class="detail-item"><div class="detail-label">Contact</div><div class="detail-value">${escapeHtml(h.contactPhone||h.contactEmail||'Via inquiry')}</div></div>
-                </div>
-                <button class="btn btn-accent" style="width:100%;" onclick="inquireHousing('${key}')">📞 Inquire via WhatsApp</button>
-            `;
-            
+            document.getElementById('houseDetailContent').innerHTML = `<h3 style="margin-bottom:16px;">🏠 ${escapeHtml(h.title||'Property')}</h3><div class="detail-grid"><div class="detail-item"><div class="detail-label">Type</div><div class="detail-value">${h.property_type||'N/A'}</div></div><div class="detail-item"><div class="detail-label">Rent</div><div class="detail-value" style="color:#10b981;font-size:1.2rem;">KSh ${(h.monthly_rent||0).toLocaleString()}</div></div><div class="detail-item"><div class="detail-label">Location</div><div class="detail-value">${escapeHtml(h.location||'—')}</div></div><div class="detail-item"><div class="detail-label">Bedrooms</div><div class="detail-value">${h.bedrooms||0}</div></div><div class="detail-item"><div class="detail-label">Deposit</div><div class="detail-value">KSh ${(h.deposit||0).toLocaleString()}</div></div><div class="detail-item"><div class="detail-label">Available</div><div class="detail-value">${h.available_date||'Contact'}</div></div><div class="detail-item"><div class="detail-label">Status</div><div class="detail-value"><span class="status-badge status-${h.status}">${h.status}</span></div></div>${h.description?`<div class="detail-item full"><div class="detail-label">Description</div><div class="detail-value">${escapeHtml(h.description)}</div></div>`:''}${h.amenities?.length?`<div class="detail-item full"><div class="detail-label">Amenities</div><div class="detail-value" style="display:flex;flex-wrap:wrap;gap:4px;">${h.amenities.map(a=>`<span class="amenity-tag">${escapeHtml(a)}</span>`).join('')}</div></div>`:''}${h.videos?.length?`<div class="detail-item full"><div class="detail-label">Videos (${h.videos.length})</div><div class="video-gallery">${h.videos.map(v=>`<div class="video-thumb" onclick="event.stopPropagation();playVideo('${v.url}')"><video src="${v.url}" muted preload="metadata"></video><div class="play-overlay"><i class="fas fa-play"></i></div></div>`).join('')}</div></div>`:''}<div class="detail-item"><div class="detail-label">Landlord</div><div class="detail-value">${escapeHtml(h.landlord||'N/A')}</div></div><div class="detail-item"><div class="detail-label">Contact</div><div class="detail-value">${escapeHtml(h.phone||h.email||'Via inquiry')}</div></div></div><button class="btn btn-accent" style="width:100%;" onclick="inquireHousing('${key}')">📞 Inquire via WhatsApp</button>`;
             openModal('houseDetailModal');
         }
+        window.viewHouseDetail = viewHouseDetail;
 
         function inquireHousing(key) {
-            const h = housingListings.find(l => l._key === key);
+            const h = housingListings.find(l => l.id === key);
             if (!h) return;
-            const msg = `Hi, I'm interested in: "${h.title}" at ${h.location}. Rent: KSh ${(h.monthlyRent||0).toLocaleString()}/mo. Is it available?`;
-            window.open(`https://wa.me/254116375166?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(`https://wa.me/254116375166?text=${encodeURIComponent(`Hi, I'm interested in: "${h.title}" at ${h.location}. Rent: KSh ${(h.monthly_rent||0).toLocaleString()}/mo.`)}`, '_blank');
         }
-
-        function playVideo(url) {
-            const video = document.getElementById('videoPlayer');
-            video.src = url;
-            document.getElementById('videoModal').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-            video.play().catch(()=>{});
-        }
-
-        function closeVideoModal() {
-            const video = document.getElementById('videoPlayer');
-            video.pause(); video.src = '';
-            document.getElementById('videoModal').style.display = 'none';
-            document.body.style.overflow = '';
-        }
-
-        // AI Chat
-        const aiMessages = document.getElementById('aiChatMessages');
-        function addAiMsg(text, sender) {
-            const div = document.createElement('div');
-            div.style.cssText = `max-width:80%;padding:8px 12px;border-radius:12px;font-size:0.9rem;align-self:${sender==='user'?'flex-end':'flex-start'};background:${sender==='user'?'var(--primary)':'var(--surface-alt)'};color:${sender==='user'?'#fff':'var(--text)'};`;
-            div.textContent = text;
-            aiMessages.appendChild(div);
-            aiMessages.scrollTop = aiMessages.scrollHeight;
-        }
-        
-        function sendAi() {
-            const input = document.getElementById('aiInput');
-            const msg = input.value.trim();
-            if (!msg) return;
-            addAiMsg(msg, 'user');
-            input.value = '';
-            
-            let reply = "I can help with: booking storage, tracking items, finding housing, or marketplace. What do you need?";
-            const lower = msg.toLowerCase();
-            if (/book|storage/i.test(lower)) reply = "Scroll to the Storage section or say 'Book Now'!";
-            else if (/track/i.test(lower)) reply = "Use the Track section with your Booking ID or phone number.";
-            else if (/house|housing|rent/i.test(lower)) reply = `We have ${housingListings.length} listings available. Check the Housing section!`;
-            else if (/marketplace|buy|sell/i.test(lower)) reply = "Browse the Marketplace or click 'Sell Your Item' to list something.";
-            else if (/contact|phone/i.test(lower)) reply = "Reach Amos at 0116375166 or WhatsApp.";
-            else if (/hello|hi|hey/i.test(lower)) reply = "Hello! 👋 How can I help you today?";
-            
-            setTimeout(()=>addAiMsg(reply, 'bot'), 500);
-        }
-
-        // Init
-        loadHousingListings();
-        
-        // Exports
-        window.trackItem = trackItem;
-        window.filterProducts = filterProducts;
-        window.handleStorageBooking = handleStorageBooking;
-        window.handleDelivery = handleDelivery;
-        window.handleSell = handleSell;
-        window.handleHouseRequest = handleHouseRequest;
-        window.handleContact = handleContact;
-        window.sendAi = sendAi;
-        window.toggleSchedule = toggleSchedule;
-        window.viewHouseDetail = viewHouseDetail;
         window.inquireHousing = inquireHousing;
+
+        function playVideo(url) { const v = document.getElementById('videoPlayer'); v.src = url; document.getElementById('videoModal').style.display = 'flex'; document.body.style.overflow = 'hidden'; v.play().catch(()=>{}); }
         window.playVideo = playVideo;
+        function closeVideoModal() { const v = document.getElementById('videoPlayer'); v.pause(); v.src = ''; document.getElementById('videoModal').style.display = 'none'; document.body.style.overflow = ''; }
         window.closeVideoModal = closeVideoModal;
-        window.renderHousing = renderHousing;
-        window.loadHousingListings = loadHousingListings;
-        window.openModal = openModal;
-        window.closeModal = closeModal;
-        window.confirmCollection = window.confirmCollection;
-        window.viewBooking = window.viewBooking;
+        window.openModal = openModal; window.closeModal = closeModal;
+        loadHousingListings();
     </script>
 </body>
 </html>
