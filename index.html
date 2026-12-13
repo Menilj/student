@@ -177,8 +177,8 @@
             const packedData = `TRACKING_ID: ${trackingId} | Check-in: ${checkIn} | Collect: ${collect} | Method: ${method} | Scheduled: ${schedule}`;
             
             try {
-                // Ensuring we send exactly what Supabase expects: booking_id, name, phone, email, item_count, category, description, status
-                const { error } = await sb.from('bookings').insert({
+                // Added .select() to force Supabase to return the inserted row or an error
+                const { data, error } = await sb.from('bookings').insert({
                     booking_id: bookingId,
                     name: name,
                     phone: phone,
@@ -187,7 +187,7 @@
                     category: cat,
                     description: packedData,
                     status: 'active'
-                });
+                }).select();
 
                 if (error) throw error;
 
