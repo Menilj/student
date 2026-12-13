@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        /* Same CSS as before */
         :root { --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155; --text: #f1f5f9; --text-secondary: #cbd5e1; --primary: #38bdf8; --accent: #0ea5e9; --gold: #fbbf24; --emerald: #34d399; --rose: #fb7185; --border: #475569; --shadow-sm: 0 1px 2px rgba(0,0,0,0.2); --shadow: 0 4px 6px -1px rgba(0,0,0,0.3); --shadow-md: 0 8px 20px -5px rgba(0,0,0,0.4); --radius: 14px; --radius-sm: 10px; --transition: 0.2s ease; --font: 'Inter', system-ui, sans-serif; --max-width: 1140px; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -107,7 +106,6 @@
     </style>
 </head>
 <body>
-    <!-- Same HTML as before -->
     <div class="bg-blobs"><div class="bg-blob"></div><div class="bg-blob"></div><div class="bg-blob"></div></div>
     <nav class="nav"><div class="nav-inner"><a href="#" class="nav-logo"><i class="fas fa-shield-halved"></i> CampusVault</a><ul class="nav-links" id="navLinks"><li><a href="#services">Services</a></li><li><a href="#storage">Storage</a></li><li><a href="#track">Track</a></li><li><a href="#marketplace">Marketplace</a></li><li><a href="#accommodation">Housing</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li><li><a href="#storage" class="nav-cta">Book Now</a></li></ul><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button></div></nav>
     <div class="main-content">
@@ -122,6 +120,7 @@
     </div>
     <footer>© 2026 CampusVault & Amos Services | <a href="https://menilj.github.io/E-web/">Powered by Zafyier</a></footer>
     <div class="floating-group"><a href="https://wa.me/254116375166" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a><button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button></div>
+    
     <!-- Modals -->
     <div class="modal-overlay" id="deliveryModal" style="display:none;" onclick="if(event.target===this)closeModal('deliveryModal')"><div class="modal"><button class="modal-close" onclick="closeModal('deliveryModal')">&times;</button><h3>🚚 Request Delivery</h3><form onsubmit="handleDelivery(event)" style="margin-top:16px;"><div class="form-grid"><input type="text" id="delName" placeholder="Your Name *" required><input type="tel" id="delPhone" placeholder="Phone *" required><select id="delService" required><option value="">Service</option><option>Food Delivery</option><option>Parcel</option><option>Pickup</option><option>Shopping</option></select><textarea id="delDetails" placeholder="Details" required></textarea></div><button class="btn btn-accent" style="width:100%; margin-top:12px;">Submit</button></form></div></div>
     <div class="modal-overlay" id="sellModal" style="display:none;" onclick="if(event.target===this)closeModal('sellModal')"><div class="modal"><button class="modal-close" onclick="closeModal('sellModal')">&times;</button><h3>💰 Sell Your Item</h3><form onsubmit="handleSell(event)" style="margin-top:16px;"><div class="form-grid"><input type="text" id="sellName" placeholder="Item Name *" required><input type="text" id="sellCond" placeholder="Condition (New/Used)" required><input type="text" id="sellLoc" placeholder="Location" required><input type="number" id="sellPrice" placeholder="Price (KES)" required><textarea id="sellDesc" placeholder="Description" required></textarea></div><button class="btn btn-gold" style="width:100%; margin-top:12px;">Submit Item</button></form></div></div>
@@ -177,8 +176,8 @@
             const packedData = `TRACKING_ID: ${trackingId} | Check-in: ${checkIn} | Collect: ${collect} | Method: ${method} | Scheduled: ${schedule}`;
             
             try {
-                // Added .select() to force Supabase to return the inserted row or an error
-                const { data, error } = await sb.from('bookings').insert({
+                // FIXED: Removed .select() to avoid SELECT policy blocking the INSERT
+                const { error } = await sb.from('bookings').insert({
                     booking_id: bookingId,
                     name: name,
                     phone: phone,
@@ -187,7 +186,7 @@
                     category: cat,
                     description: packedData,
                     status: 'active'
-                }).select();
+                });
 
                 if (error) throw error;
 
