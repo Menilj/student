@@ -3,10 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>CampusVault & Amos Services | Student Platform</title>
+
+    <!-- ===== VERSION GUARD (runs before anything else) ===== -->
+    <script>
+      window.APP_VERSION = "2026-02-15.1"; // BUMP ON DEPLOY
+      (function () {
+        var CURRENT = "2026-02-15.1"; // BUMP ON DEPLOY (must match above)
+        try { sessionStorage.setItem('cv_seen_version', CURRENT); } catch (e) {}
+
+        function checkForUpdate() {
+          fetch(location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+              var m = html.match(/APP_VERSION\s*=\s*["']([^"']+)["']/);
+              if (m && m[1] !== CURRENT) {
+                if (!sessionStorage.getItem('cv_reloaded_for_' + m[1])) {
+                  sessionStorage.setItem('cv_reloaded_for_' + m[1], '1');
+                  location.reload();
+                }
+              }
+            })
+            .catch(function () {});
+        }
+
+        checkForUpdate();
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') checkForUpdate();
+        });
+      })();
+    </script>
+    <!-- ===== END VERSION GUARD ===== -->
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
     <style>
         :root { --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155; --text: #f1f5f9; --text-secondary: #cbd5e1; --primary: #38bdf8; --accent: #0ea5e9; --gold: #fbbf24; --emerald: #34d399; --rose: #fb7185; --border: #475569; --shadow-sm: 0 1px 2px rgba(0,0,0,0.2); --shadow: 0 4px 6px -1px rgba(0,0,0,0.3); --shadow-md: 0 8px 20px -5px rgba(0,0,0,0.4); --radius: 14px; --radius-sm: 10px; --transition: 0.2s ease; --font: 'Inter', system-ui, sans-serif; --max-width: 1140px; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
